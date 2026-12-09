@@ -545,7 +545,7 @@ describe('Test auth', () => {
             requestHeaders: [{ operation: 'set', header: 'authorization', value: `token ${siteToken}` }],
           },
           condition: {
-            regexFilter: `^https://[a-z0-9-]+--site--test\\.${process.env.HLX_DOMAIN_PREFIX}\\.(${process.env.HLX_DOMAIN_TLDS})/`,
+            regexFilter: `^https://[a-z0-9-]+--site--test\\.${process.env.HLX_DOMAIN_PREFIX}\\.(${process.env.HLX_DOMAIN_TLDS}|network)/`,
             requestMethods: ['get', 'post', 'head'],
             resourceTypes: ['main_frame', 'sub_frame', 'script', 'stylesheet', 'image', 'xmlhttprequest', 'media', 'font', 'other'],
           },
@@ -582,7 +582,7 @@ describe('Test auth', () => {
     expect(updateSessionRules.callCount).to.equal(3);
   });
 
-  it('setAuthToken does not add a site token rule matching aem.network', async () => {
+  it('setAuthToken adds site token rule matching aem.network', async () => {
     const updateSessionRules = sandbox.spy(chrome.declarativeNetRequest, 'updateSessionRules');
     const owner = 'test';
     const repo = 'site';
@@ -598,7 +598,7 @@ describe('Test auth', () => {
     const matches = (url) => mainFrameRules
       .some(({ condition }) => new RegExp(condition.regexFilter).test(url));
 
-    expect(matches(`https://main--site--test.${process.env.HLX_DOMAIN_PREFIX}.network/de/de/produkte/thermomix-tm7`)).to.be.false;
+    expect(matches(`https://main--site--test.${process.env.HLX_DOMAIN_PREFIX}.network/de/de/produkte/thermomix-tm7`)).to.be.true;
     expect(matches(`https://main--site--test.${process.env.HLX_PROD_SERVER_HOST_LIVE}/`)).to.be.true;
     expect(matches(`https://main--site--other.${process.env.HLX_DOMAIN_PREFIX}.network/`)).to.be.false;
 

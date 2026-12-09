@@ -23,6 +23,7 @@ export function isErrorPage(location, document) {
     || location.host.endsWith(`.${process.env.HLX_PROD_SERVER_HOST_PAGE}`)
     || location.host.endsWith(`.${process.env.HLX_PROD_SERVER_HOST_LIVE}`)
     || location.host.endsWith(`.${process.env.HLX_PROD_SERVER_HOST_REVIEW}`)
+    || location.host.endsWith('.aem.network')
     || location.hostname === 'localhost')
     && !document.querySelector('body > main > div')
     && document.querySelector('body > pre'));

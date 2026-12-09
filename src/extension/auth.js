@@ -174,7 +174,7 @@ export async function configureAuthAndCorsHeaders() {
           priority: 1,
           action: siteTokenAction,
           condition: {
-            regexFilter: `^https://[a-z0-9-]+--${repo}--${owner}\\.${process.env.HLX_DOMAIN_PREFIX}\\.(${process.env.HLX_DOMAIN_TLDS})/`,
+            regexFilter: `^https://[a-z0-9-]+--${repo}--${owner}\\.${process.env.HLX_DOMAIN_PREFIX}\\.(${process.env.HLX_DOMAIN_TLDS}|network)/`,
             requestMethods: siteTokenRequestMethods,
             resourceTypes: siteTokenResourceTypes,
           },
