@@ -37,13 +37,10 @@ const contentBody = '<main><div></div></main>';
 describe('isErrorPage', () => {
   it('detects an error page on project hosts', () => {
     [
-      'aem.page',
-      'aem.live',
-      'aem.reviews',
-      'aem.network',
       process.env.HLX_PROD_SERVER_HOST_PAGE,
       process.env.HLX_PROD_SERVER_HOST_LIVE,
       process.env.HLX_PROD_SERVER_HOST_REVIEW,
+      'aem.network',
     ].forEach((domain) => {
       const location = createLocation(`main--site--org.${domain}`);
       expect(isErrorPage(location, createDocument(errorBody)), domain).to.be.true;
