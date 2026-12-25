@@ -88,7 +88,7 @@ describe('Palette container', () => {
 
     expect(sidekickTest.rumStub.calledWith('click', {
       source: 'sidekick',
-      target: 'palette-opened:tag-selector:https://main--aem-boilerplate--adobe.aem.live/tools/tagger',
+      target: `palette-opened:tag-selector:https://main--aem-boilerplate--adobe.${process.env.HLX_PROD_SERVER_HOST_LIVE}/tools/tagger`,
     })).to.be.true;
 
     const closeButton = recursiveQuery(paletteContainer, 'sp-action-button');

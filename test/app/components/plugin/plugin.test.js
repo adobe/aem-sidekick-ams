@@ -230,7 +230,7 @@ describe('Plugin', () => {
 
     expect(sampleRUMStub.calledOnceWith('click', {
       source: 'sidekick',
-      target: 'popover-opened:test:https://tools.aem.live/tools/snapshot-admin/palette.html',
+      target: `popover-opened:test:https://tools.${process.env.HLX_PROD_SERVER_HOST_LIVE}/tools/snapshot-admin/palette.html`,
     })).to.be.true;
   });
 
